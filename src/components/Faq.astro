@@ -1,0 +1,34 @@
+---
+import { FAQS } from '../data/site';
+import Horizon from './Horizon.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="faq-sec" aria-labelledby="faq-title">
+  <Horizon />
+  <div class="wrap" style="padding-top: 72px;">
+    <div class="sec-head rv" style="margin-bottom: 16px;">
+      <p class="eb">
+        <Icon name="fa-regular fa-circle-question" />
+        {FAQS.eyebrow}
+      </p>
+      <h2 class="h2" id="faq-title">
+        {FAQS.headlineBefore}<em>{FAQS.headlineAccent}</em>
+      </h2>
+    </div>
+
+    <div class="faq-list rv">
+      {
+        FAQS.items.map((item) => (
+          <details class="faq-item">
+            <summary>
+              <span>{item.question}</span>
+              <Icon name="fa-solid fa-plus" class="faq-icon" />
+            </summary>
+            <div class="faq-ans">{item.answer}</div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

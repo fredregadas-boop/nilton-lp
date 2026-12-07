@@ -1,0 +1,22 @@
+---
+import { MARQUEE_ITEMS } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section class="mq" aria-label="Recursos inclusos na operação">
+  <div class="mq-row">
+    <div class="mq-track">
+      {
+        [...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item) => (
+          <>
+            <span>
+              <Icon name={item.icon} />
+              {item.label}
+            </span>
+            <b aria-hidden="true">◆</b>
+          </>
+        ))
+      }
+    </div>
+  </div>
+</section>

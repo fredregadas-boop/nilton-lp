@@ -1,0 +1,31 @@
+---
+import CheckinBand from '../components/CheckinBand.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import Founder from '../components/Founder.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import MonitorShowcase from '../components/MonitorShowcase.astro';
+import Packages from '../components/Packages.astro';
+import WorstDay from '../components/WorstDay.astro';
+import { SITE } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title={SITE.title} description={SITE.description}>
+  <Header />
+  <main id="conteudo">
+    <Hero />
+    <div class="pg">
+      <Marquee />
+      <MonitorShowcase />
+      <WorstDay />
+      <Packages />
+      <CheckinBand />
+      <Founder />
+      <Faq />
+      <Footer />
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,58 @@
+---
+import { getImage } from 'astro:assets';
+import ctaBg from '../assets/cta-bg.jpg';
+import { CTA, SITE } from '../data/site';
+import CtaButton from './CtaButton.astro';
+import Horizon from './Horizon.astro';
+import Icon from './Icon.astro';
+
+const optimizedCtaBg = await getImage({ src: ctaBg, format: 'webp', quality: 85 });
+---
+
+<footer class="cta site-footer z" id="contato" aria-labelledby="contato-title">
+  <div
+    class="cta-bg"
+    style={`background-image: url(${optimizedCtaBg.src})`}
+    aria-hidden="true"
+  ></div>
+
+  <Horizon />
+
+  <div class="cta-head">
+    <p class="open-st mono rv">
+      <span class="beat-dot" aria-hidden="true"></span>
+      {CTA.status}
+    </p>
+
+    <h2 class="rv" id="contato-title" style="margin-top: 18px;">
+      {CTA.headlineBefore}<em>{CTA.headlineAccent}</em>
+    </h2>
+
+    <p class="lede rv">{CTA.subcopy}</p>
+
+    <div class="cta-actions rv">
+      <CtaButton size="lg">{CTA.buttonLabel}</CtaButton>
+
+      <p class="contact-meta">
+        <Icon name="fa-solid fa-phone" /> {SITE.phonePlaceholder} · <Icon name="fa-regular fa-envelope" /> {SITE.emailPlaceholder}
+      </p>
+    </div>
+
+    <p class="wordmark cta-wordmark rv">
+      {SITE.brand}<span class="bdot" aria-hidden="true"></span>
+    </p>
+  </div>
+
+  <div class="wrap f-inner">
+    <div class="f-top">
+      <div class="f-col-left">
+        <p class="f-copy">
+          {SITE.brand} · TI e segurança para pousadas · {SITE.cityPlaceholder} · CNPJ {SITE.cnpjPlaceholder}
+        </p>
+      </div>
+      <div class="f-col-right">
+        <p class="f-p">{SITE.privacyNote}</p>
+      </div>
+    </div>
+  </div>
+</footer>

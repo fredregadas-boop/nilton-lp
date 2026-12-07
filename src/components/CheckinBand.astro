@@ -1,0 +1,53 @@
+---
+import { CHECKIN } from '../data/site';
+import CtaButton from './CtaButton.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="band z" id="checkin" aria-labelledby="checkin-title">
+  <div class="wrap g2">
+    <div class="rv">
+      <p class="eb">
+        <span class="pd" style="background: var(--bandAcc);" aria-hidden="true"></span>
+        {CHECKIN.eyebrow}
+      </p>
+      <h2 class="h2" id="checkin-title" style="margin-top: 16px;">
+        {CHECKIN.headlineBefore}<em>{CHECKIN.headlineAccent}</em>
+      </h2>
+
+      <div class="steps-list">
+        {
+          CHECKIN.steps.map((s) => (
+            <div class="step-item">
+              <span class="mono">{s.step}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.desc}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <CtaButton size="lg">{CHECKIN.ctaLabel}</CtaButton>
+    </div>
+
+    <aside class="ticket rv" aria-label="Resumo do diagnóstico gratuito">
+      <div class="ticket-head">
+        <span class="mono">
+          <Icon name="fa-solid fa-clipboard-check" /> Check-in de rede
+        </span>
+        <span class="mono">SEM COMPROMISSO</span>
+      </div>
+
+      {
+        CHECKIN.ticketSpecs.map((spec) => (
+          <div class="ticket-row">
+            <span class="mono">{spec.label}</span>
+            <b>{spec.value}</b>
+          </div>
+        ))
+      }
+    </aside>
+  </div>
+</section>

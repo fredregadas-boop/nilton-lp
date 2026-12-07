@@ -1,0 +1,35 @@
+---
+import { WHATSAPP_URL } from '../data/site';
+import Icon from './Icon.astro';
+import Pill from './Pill.astro';
+
+interface Props {
+  href?: string;
+  variant?: 'solid' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  icon?: string | false;
+  external?: boolean;
+  class?: string;
+}
+
+const {
+  href = WHATSAPP_URL,
+  variant = 'solid',
+  size = 'md',
+  icon = 'fa-brands fa-whatsapp',
+  external = true,
+  class: className = '',
+} = Astro.props;
+---
+
+<Pill
+  href={href}
+  variant={variant}
+  size={size}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  class={className}
+>
+  {icon && <Icon name={icon} class="pill-icon" />}
+  <slot />
+</Pill>

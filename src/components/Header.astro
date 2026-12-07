@@ -1,0 +1,29 @@
+---
+import { HERO, NAV_LINKS, SITE } from '../data/site';
+import CtaButton from './CtaButton.astro';
+---
+
+<header class="site-hdr" id="hdr">
+  <a class="brand" href="#topo">
+    {SITE.brand}<span class="bdot" aria-hidden="true"></span>
+  </a>
+
+  <nav class="navlinks" aria-label="Navegação principal">
+    {
+      NAV_LINKS.map((item) => (
+        <a class="nl" href={item.href}>
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  <CtaButton variant="ghost" size="sm">
+    {HERO.navCta}
+  </CtaButton>
+
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-label="Abrir menu">
+    Menu
+    <span class="mb-i" aria-hidden="true"><i></i><i></i></span>
+  </button>
+</header>

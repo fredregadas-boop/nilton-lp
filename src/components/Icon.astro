@@ -1,0 +1,15 @@
+---
+interface Props {
+  name: string;
+  class?: string;
+  label?: string;
+}
+
+const { name, class: className = '', label } = Astro.props;
+---
+
+<i
+  class:list={[name, className]}
+  aria-hidden={label ? undefined : 'true'}
+  aria-label={label}
+></i>

@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import founderPhoto from '../assets/founder.jpg';
+import { FOUNDER, SITE } from '../data/site';
+import Icon from './Icon.astro';
+import TextLink from './TextLink.astro';
+---
+
+<section class="founder-sec" id="quem" aria-labelledby="quem-title">
+  <div class="wrap">
+    <div class="founder-grid">
+      <div class="portrait-box rv">
+        <Image
+          src={founderPhoto}
+          alt="Nilton — fundador da Newnetwork"
+          class="portrait-img"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="rv">
+        <p class="eb">
+          <Icon name="fa-solid fa-shield-halved" />
+          {FOUNDER.eyebrow}
+        </p>
+        <h2 class="h2" id="quem-title" style="margin-top: 14px;">
+          {FOUNDER.headlineBefore}<em>{FOUNDER.headlineAccent}</em>
+        </h2>
+        <p class="lede-p" style="margin-top: 20px;">{FOUNDER.bio}</p>
+
+        <div class="founder-creds">
+          {
+            FOUNDER.credentials.map((cred) => (
+              <div class="cred-item">
+                <Icon name={cred.icon} />
+                <h3>{cred.title}</h3>
+                <p>{cred.desc}</p>
+              </div>
+            ))
+          }
+        </div>
+
+        <TextLink href={SITE.linkedinUrl} external>
+          <Icon name="fa-brands fa-linkedin" />
+          {FOUNDER.linkedinLabel}
+        </TextLink>
+      </div>
+    </div>
+
+    <div class="testimonial-wrap rv">
+      <div class="testimonial-card">
+        <p class="eb">
+          <Icon name="fa-solid fa-quote-left" />
+          {FOUNDER.testimonial.eyebrow}
+        </p>
+        <blockquote>{FOUNDER.testimonial.quote}</blockquote>
+        <p class="src">{FOUNDER.testimonial.author}</p>
+      </div>
+    </div>
+  </div>
+</section>

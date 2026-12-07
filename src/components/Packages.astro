@@ -1,0 +1,58 @@
+---
+import { PACKAGES } from '../data/site';
+import CtaButton from './CtaButton.astro';
+import Horizon from './Horizon.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="packages-sec" id="chaves" aria-labelledby="chaves-title">
+  <Horizon />
+  <div class="wrap" style="padding-top: 72px;">
+    <div class="sec-head rv">
+      <p class="eb">
+        <Icon name="fa-solid fa-key" />
+        {PACKAGES.eyebrow}
+      </p>
+      <h2 class="h2" id="chaves-title">
+        {PACKAGES.headlineBefore}<em>{PACKAGES.headlineAccent}</em>
+      </h2>
+      <p class="body" style="max-width: 48ch;">{PACKAGES.subcopy}</p>
+    </div>
+
+    <div class="pkg-grid">
+      {
+        PACKAGES.items.map((pkg) => (
+          <article class:list={['card rv', { featured: pkg.featured }]}>
+            <div class="pkg-head">
+              <p class="eb">{pkg.eyebrow}</p>
+              <h3 class="h2s">{pkg.name}</h3>
+              <p class="pkg-sub">{pkg.audience}</p>
+            </div>
+
+            <div class="pkg-price">
+              <strong class="stat" style="font-weight: 400;">{pkg.price}</strong>
+              <span>{pkg.period}</span>
+            </div>
+
+            <ul class="pkg-list">
+              {pkg.features.map((feat) => (
+                <li>
+                  <Icon name="fa-solid fa-check" />
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="pkg-cta">
+              <CtaButton variant={pkg.featured ? 'solid' : 'ghost'}>
+                {pkg.ctaLabel}
+              </CtaButton>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="note pkg-foot rv">{PACKAGES.footnote}</p>
+  </div>
+</section>

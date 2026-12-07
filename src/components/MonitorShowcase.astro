@@ -1,0 +1,111 @@
+---
+import { HERO } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section class="monitor-sec" id="monitoramento" aria-labelledby="monitor-title">
+  <div class="wrap monitor-grid">
+    <div class="monitor-intro rv">
+      <p class="eb">
+        <span class="pd" aria-hidden="true"></span>
+        Monitoramento em tempo real
+      </p>
+      <h2 class="h2" id="monitor-title">
+        O que o hóspede sente. O que a rede <em>protege.</em>
+      </h2>
+      <p class="body">
+        Alterne entre a experiência de quem está na piscina e o isolamento que protege a recepção, o caixa e as reservas.
+      </p>
+
+      <div class="seg-bar" role="group" aria-label="Alternar perspectiva da pousada">
+        <button
+          class="seg"
+          type="button"
+          data-hero-view="guest"
+          aria-pressed="false"
+        >
+          <Icon name="fa-solid fa-umbrella-beach" />
+          {HERO.toggleGuest}
+        </button>
+        <button
+          class="seg on"
+          type="button"
+          data-hero-view="newnetwork"
+          aria-pressed="true"
+        >
+          <Icon name="fa-solid fa-shield-halved" />
+          {HERO.toggleNewnetwork}
+        </button>
+      </div>
+
+      <p class="stage-cap mono" style="font-size: 10.5px;">
+        <Icon name="fa-solid fa-hand-pointer" />
+        {HERO.caption}
+      </p>
+    </div>
+
+    <div class="monitor-card rv">
+      <div class="view-panel on" data-view-panel="newnetwork">
+        <div class="net-header">
+          <span class="mono" style="color: var(--acc)">
+            <Icon name="fa-solid fa-circle-nodes" /> Topologia isolada
+          </span>
+          <span class="mono" style="color: var(--ok)">
+            <span class="beat-dot" aria-hidden="true"></span> Monitorando 24h
+          </span>
+        </div>
+
+        <div class="net-nodes" aria-label="Segmentação da rede da pousada">
+          {
+            HERO.nodes.map((node) => (
+              <div class="node-cell">
+                <div class="node-top">
+                  <Icon name={node.icon} />
+                  <span class="pd" aria-hidden="true"></span>
+                </div>
+                <span class="node-label">{node.label}</span>
+                <span class="node-sub">{node.sub}</span>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="net-logs" aria-label="Registro ilustrativo de eventos">
+          {
+            HERO.logs.map((log) => (
+              <div class="log-line">
+                <span class:list={['log-tag', log.kind]}>{log.status}</span>
+                <span>{log.text}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="view-panel" data-view-panel="guest" hidden>
+        <div class="guest-scene">
+          <div class="net-header">
+            <span class="mono" style="color: var(--acc)">
+              <Icon name="fa-solid fa-sun" /> {HERO.guestView.eyebrow}
+            </span>
+            <span class="mono" style="color: var(--mute)">17h45 · Piscina</span>
+          </div>
+
+          <p class="guest-quote">{HERO.guestView.quote}</p>
+
+          <div class="guest-metrics">
+            {
+              HERO.guestView.metrics.map((m) => (
+                <div class="guest-metric">
+                  <Icon name={m.icon} />
+                  <b>{m.value}</b>
+                  <span>{m.label}</span>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

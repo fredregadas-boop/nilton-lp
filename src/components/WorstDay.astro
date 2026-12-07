@@ -1,0 +1,73 @@
+---
+import { WORST_DAY } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section class="study" id="dia" aria-labelledby="dia-title">
+  <div class="stagep">
+    <div class="wrap day-wrap">
+      <div class="day-head">
+        <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px;">
+          <p class="eb">
+            <Icon name="fa-regular fa-clock" />
+            {WORST_DAY.eyebrow}
+          </p>
+          <h2 class="h2" id="dia-title">
+            {WORST_DAY.headlineBefore}<em>{WORST_DAY.headlineAccent}</em>
+          </h2>
+          <p class="body">{WORST_DAY.subcopy}</p>
+        </div>
+
+        <div class="day-hours" role="group" aria-label="Horários do dia">
+          {
+            WORST_DAY.chapters.map((ch, idx) => (
+              <button
+                type="button"
+                class:list={['hr-btn', { on: idx === 0 }]}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                {ch.hour}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="day-scenes">
+        {
+          WORST_DAY.chapters.map((ch, idx) => (
+            <article class:list={['day-scene', { on: idx === 0 }]}>
+              <div class="day-scene-bar">
+                <span class="stat day-hour-stat">{ch.hour}</span>
+              </div>
+
+              <div class="day-cols">
+                <div class="day-col without">
+                  <span class="col-tag">
+                    <Icon name="fa-solid fa-triangle-exclamation" />
+                    {WORST_DAY.withoutLabel}
+                  </span>
+                  <h3>{ch.withoutTitle}</h3>
+                  <p>{ch.withoutDesc}</p>
+                </div>
+
+                <div class="day-col with">
+                  <span class="col-tag">
+                    <Icon name="fa-solid fa-shield-halved" />
+                    {WORST_DAY.withLabel}
+                  </span>
+                  <h3>{ch.withTitle}</h3>
+                  <p>{ch.withDesc}</p>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="rail" id="dayRail" aria-hidden="true">
+      {WORST_DAY.chapters.map((_, idx) => <i class:list={[{ on: idx === 0 }]}></i>)}
+    </div>
+  </div>
+</section>
